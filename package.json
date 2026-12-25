@@ -1,0 +1,24 @@
+{
+  "name": "envguard-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and library to validate .env files against schema rules in CI/CD",
+  "type": "module",
+  "bin": {
+    "envguard": "./src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/validator.test.ts"
+  },
+  "keywords": [
+    "dotenv",
+    "env",
+    "validator",
+    "cli",
+    "ci-cd",
+    "typescript"
+  ],
+  "license": "MIT"
+}
