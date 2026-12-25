@@ -1,5 +1,7 @@
 # envguard-cli
 
+**English** · [Русский](#русский)
+
 Zero-dependency CLI and TypeScript library for validating `.env` files against annotated `.env.example` schemas in CI/CD pipelines.
 
 ## Why
@@ -71,5 +73,54 @@ npm test
 ```
 
 ## License
+
+MIT
+
+---
+
+## Русский
+
+[English](#envguard-cli) · **Русский**
+
+Zero-dependency CLI и TypeScript-библиотека для валидации `.env` файлов по аннотациям прямо в `.env.example` — удобно встраивать в CI/CD.
+
+### Зачем нужно
+
+Сломанные деплои часто случаются из-за забытой переменной окружения, опечатки в порту или кривого URL. `envguard-cli` читает лёгкие правила из комментариев в уже существующем `.env.example` — отдельные YAML/JSON-конфиги не нужны.
+
+### Аннотации схемы
+
+- `@type:string` *(по умолчанию)*
+- `@type:number`
+- `@type:port` (`1`–`65535`)
+- `@type:url` (`http:`, `https:`, `postgres:`, `postgresql:`, `redis:`)
+- `@type:boolean` (`true`, `false`, `1`, `0`, `yes`, `no`)
+- `@optional` — разрешает пропустить ключ или оставить значение пустым
+
+### Использование
+
+Требуется Node.js >= 22.18.
+
+```bash
+node src/cli.ts --example examples/.env.example --env examples/.env.valid
+```
+
+| Флаг | По умолчанию | Описание |
+| :--- | :--- | :--- |
+| `--example <path>` | `.env.example` | Путь к шаблону со схемой |
+| `--env <path>` | `.env` | Путь к проверяемому `.env` |
+| `--strict` | `false` | Падать при лишних ключах, не описанных в шаблоне |
+| `--json` | `false` | Вывод отчёта в формате JSON |
+| `-h, --help` | — | Справка |
+
+Коды завершения: `0` — ошибок нет, `1` — найдены проблемы валидации.
+
+### Тесты
+
+```bash
+npm test
+```
+
+### Лицензия
 
 MIT
