@@ -6,7 +6,7 @@ Zero-dependency CLI and TypeScript library for validating `.env` files against a
 
 ## Why
 
-Broken deployments often come from a missing environment variable, a typo in a port, or an invalid URL. `envguard-cli` reads lightweight inline annotations directly from your existing `.env.example` — no extra YAML/JSON config files needed.
+Broken deployments often come from a missing environment variable, a typo in a port, or an invalid URL. `envguard-cli` reads inline annotations from your existing `.env.example`, so you don't need a separate YAML or JSON config.
 
 ## Schema Annotations
 
@@ -56,8 +56,8 @@ node src/cli.ts --example examples/.env.example --env examples/.env.valid
 
 ### Exit Codes
 
-- `0` — all checks passed
-- `1` — one or more validation issues found
+- `0`: all checks passed
+- `1`: one or more validation issues found
 
 ## CI Example
 
@@ -82,11 +82,11 @@ MIT
 
 [English](#envguard-cli) · **Русский**
 
-Zero-dependency CLI и TypeScript-библиотека для валидации `.env` файлов по аннотациям прямо в `.env.example` — удобно встраивать в CI/CD.
+CLI и TypeScript-библиотека без зависимостей для проверки `.env` файлов по аннотациям в `.env.example`.
 
 ### Зачем нужно
 
-Сломанные деплои часто случаются из-за забытой переменной окружения, опечатки в порту или кривого URL. `envguard-cli` читает лёгкие правила из комментариев в уже существующем `.env.example` — отдельные YAML/JSON-конфиги не нужны.
+Сломанные деплои часто случаются из-за забытой переменной окружения, опечатки в порту или кривого URL. `envguard-cli` читает правила из комментариев в существующем `.env.example`, так что отдельные YAML или JSON конфиги не нужны.
 
 ### Аннотации схемы
 
@@ -95,7 +95,7 @@ Zero-dependency CLI и TypeScript-библиотека для валидации
 - `@type:port` (`1`–`65535`)
 - `@type:url` (`http:`, `https:`, `postgres:`, `postgresql:`, `redis:`)
 - `@type:boolean` (`true`, `false`, `1`, `0`, `yes`, `no`)
-- `@optional` — разрешает пропустить ключ или оставить значение пустым
+- `@optional`: разрешает пропустить ключ или оставить значение пустым
 
 ### Использование
 
